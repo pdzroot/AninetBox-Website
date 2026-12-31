@@ -14,11 +14,11 @@ directory = "./public"
 [[d1_databases]]
 binding = "DB"
 database_name = "anivault"
-database_id = "d81c4c7f-74c1-413f-ac90-30ac305415b6"
+database_id = "bb6b6a27-ee8f-4f15-8a7b-41b2ecfd212c"
 
 [[kv_namespaces]]
 binding = "API_CACHE"
-id = "a8cfab6673614ae0a2fa243529787ba4"
+id = "1d2706b1d7844dea8cb36c4777e2b40a"
 
 [[r2_buckets]]
 binding = "AVATARS"
