@@ -5,11 +5,6 @@ compatibility_flags = ["nodejs_compat"]
 
 [assets]
 directory = "./public"
-# Static files under /assets/* are served directly by Cloudflare before
-# hitting the Worker — same URLs as the PHP site (/assets/css/style.css,
-# /assets/js/app.js, /assets/img/...), so nothing else needs to change.
-# Copy your image files (logo.png, icon.png, anime-library/*, etc.) into
-# ./public/assets/img/ to match — they weren't part of the code upload.
 
 [[d1_databases]]
 binding = "DB"
@@ -20,39 +15,12 @@ database_id = "bb6b6a27-ee8f-4f15-8a7b-41b2ecfd212c"
 binding = "API_CACHE"
 id = "1d2706b1d7844dea8cb36c4777e2b40a"
 
-# R2 disabled (no payment/card setup required). Re-enable when an R2 bucket is created.
-# [[r2_buckets]]
-# binding = "AVATARS"
-# bucket_name = "anivault"
-
-# Background refresh jobs and cron triggers have been removed to prevent automated KV writes.
 [vars]
 SITE_NAME = "AninetBox"
-SITE_URL = "https://www.anivault.co"
-SESSION_LIFETIME_SECONDS = "86400"
-GOOGLE_REDIRECT_URI = "https://www.anivault.co/pages/oauth_google.php"
-DISCORD_REDIRECT_URI = "https://www.anivault.co/pages/oauth_discord.php"
+SITE_URL = ""
 API_CACHE_ENABLED = "1"
 API_CACHE_TIME = "3600"
-# Channel the site posts login/register embeds to directly via DISCORD_BOT_TOKEN.
-# Not sensitive, so it lives as a var rather than a secret.
-DISCORD_LOG_CHANNEL_ID = ""
 
 [observability.logs]
 enabled = true
 invocation_logs = true
-
-# Secrets (do NOT put real values here — set them with:
-#   wrangler secret put DB_PASS_LEGACY   (only needed if you keep a MySQL fallback)
-#   wrangler secret put GOOGLE_CLIENT_ID
-#   wrangler secret put GOOGLE_CLIENT_SECRET
-#   wrangler secret put DISCORD_CLIENT_ID
-#   wrangler secret put DISCORD_CLIENT_SECRET
-#   wrangler secret put DISCORD_BOT_TOKEN
-#   wrangler secret put DISCORD_SERVER_ID
-#   wrangler secret put BOT_SECRET        (shared with the Discord bot, see index.ts Env comment)
-#   wrangler secret put MAL_CLIENT_ID
-#   wrangler secret put MAL_CLIENT_SECRET
-#   wrangler secret put TMDB_API_KEY
-#   wrangler secret put SCRAPER_API_BASE   (base URL of your private scraper backend, no trailing slash)
-#   wrangler secret put SCRAPER_API_KEY    (same random value as Railway ANIVAULT_API_KEY)
