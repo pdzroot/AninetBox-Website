@@ -20,9 +20,10 @@ database_id = "bb6b6a27-ee8f-4f15-8a7b-41b2ecfd212c"
 binding = "API_CACHE"
 id = "1d2706b1d7844dea8cb36c4777e2b40a"
 
-[[r2_buckets]]
-binding = "AVATARS"
-bucket_name = "anivault"
+# R2 disabled (no payment/card setup required). Re-enable when an R2 bucket is created.
+# [[r2_buckets]]
+# binding = "AVATARS"
+# bucket_name = "anivault"
 
 # Background refresh jobs and cron triggers have been removed to prevent automated KV writes.
 [vars]
